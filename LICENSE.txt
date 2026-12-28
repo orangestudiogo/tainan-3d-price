@@ -1,0 +1,29 @@
+台南社區 3D 實價地圖
+Copyright © 2026 Orange Studio. All rights reserved.
+著作權所有 © 2026 Orange Studio，保留一切權利。
+
+一、歡迎任何人免費瀏覽、操作本網站，並分享本網站的網址。
+
+二、未經 Orange Studio 事先書面同意，不得將本網站的程式碼、介面與視覺設計、自行繪製的建築模型、
+    說明文字，以及資料的選擇與編排，全部或部分用於下列行為：
+    1. 複製、重製、改作、散布、公開傳輸，或架設相同或近似的網站；
+    2. 以程式大量擷取內容；
+    3. 販售、出租、再授權或其他商業利用。
+    法律允許的合理使用不在此限。
+
+三、本專案的原始碼可以在網路上看到，不代表授權他人使用。本專案不是開放原始碼軟體。
+
+四、下列內容屬於各自的權利人，依其原本的授權條款使用，不在上述權利範圍內：
+    1. three.js 與 OrbitControls：MIT License，全文見 third-party/three.js.txt。
+    2. OpenStreetMap 資料：© OpenStreetMap contributors，採 Open Database License（ODbL）1.0，
+       https://www.openstreetmap.org/copyright 。
+    3. 政府公開資料（實價登錄、國土測繪中心建物模型、臺南市政府、財政部等）：
+       依各機關公布的授權條款。
+    4. 店家、學校、建設公司的名稱與標誌：屬各該權利人所有，僅供辨識位置與社區。
+
+五、本網站資料僅供參考，不保證完整或即時，實際以主管機關公告與登記為準。
+
+This is not open-source software. No permission is granted to copy, modify, redistribute or
+commercially use the code, design, building models drawn by Orange Studio, texts, or the selection
+and arrangement of data without prior written consent. Third-party components and data listed in
+section 4 remain under their own licences.
