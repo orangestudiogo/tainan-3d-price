@@ -29,7 +29,7 @@ function work(){
  const [a,n,p,m]=['area','lots','lot','room'].map(k=>Number($('#'+k).value)||0),t=u=>Math.round((u*a+n*p)/10)*10,s=v=>v.toLocaleString()
  $('#range').textContent=s(t(${w[0]||0}))+' 至 '+s(t(${w.at(-1)||0}))+' 萬'
  $('#ask').textContent=s(Math.round((${o.length?H(o):0}*a+n*p)*(1+m/100)/10)*10)+' 萬'
- $('#how').textContent='中位估價 '+s(t(${o.length?H(o):0}))+' 萬，加 '+m+'%'
+ $('#how').textContent='成交參考價 '+s(t(${o.length?H(o):0}))+' 萬，加 '+m+'%'
 }
 if($('#area')){
  document.querySelectorAll('fieldset input').forEach(i=>i.oninput=work)
