@@ -1,3 +1,12 @@
 /*
   Cache-Control: public, max-age=600
   X-Content-Type-Options: nosniff
+# Pages: keeps Cloudflare from adding its traffic counter, which about.html says is not there
+/
+  Cache-Control: no-transform
+/about
+  Cache-Control: no-transform
+/map
+  Cache-Control: no-transform
+/c/*
+  Cache-Control: no-transform
