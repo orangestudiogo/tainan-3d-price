@@ -1,0 +1,2 @@
+/*! Copyright (c) 2026 Orange Studio. All rights reserved. See LICENSE.txt */
+(()=>{const t=document.querySelector("#look"),a=document.documentElement.classList.contains("day");t.textContent=a?"夜晚版":"白天版",t.title="換成"+t.textContent+"的顏色",t.onclick=()=>{try{localStorage.mapLook=a?"night":"day"}catch{}const e=new URL(location.href);details.hidden&&e.searchParams.delete("p"),e.searchParams.has("p")||(e.hash=area==="pingshi"?"":area),history.replaceState(history.state,"",e),location.reload()}})();
