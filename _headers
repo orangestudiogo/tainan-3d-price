@@ -1,4 +1,14 @@
 # Never no-transform on the pages: Cloudflare could not add its counter (Web Analytics), which about.html tells of
+# Kept for 30 days: these are always asked for with ?v=, which changes with the content
 /*
-  Cache-Control: public, max-age=600
   X-Content-Type-Options: nosniff
+/*.js
+  Cache-Control: public, max-age=2592000
+/theme.css
+  Cache-Control: public, max-age=2592000
+/around/*
+  Cache-Control: public, max-age=2592000
+/addr/*
+  Cache-Control: public, max-age=2592000
+/lots/*
+  Cache-Control: public, max-age=2592000
