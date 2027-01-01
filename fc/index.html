@@ -561,14 +561,15 @@
       <div class="toolbar"><div class="filters">
         <input type="search" id="land-search" placeholder="地段、地號、案號" aria-label="搜尋土地">
         <select id="land-district" aria-label="行政區"><option value="">全部行政區</option></select>
-        <select id="land-sort" aria-label="排序"><option value="date">開標日近的先</option><option value="unit">每坪低的先</option><option value="total">底價低的先</option><option value="own">面積大的先</option></select>
+        <select id="land-sort" aria-label="排序"><option value="date">開標日近的先</option><option value="unit">每坪低的先</option><option value="total">底價低的先</option><option value="own">面積大的先</option><option value="times">底價÷公告現值低的先</option></select>
         <select id="land-kind" aria-label="土地用途"><option value="">全部用途</option></select>
         <label class="tick"><input type="checkbox" id="land-safe" checked> 只看點交、權利全部</label>
         <label class="tick"><input type="checkbox" id="land-alone" checked> 不含和房屋同案的土地</label>
       </div></div>
       <p class="hint" id="land-count" aria-live="polite"></p>
-      <div class="table-wrap lots"><table><thead><tr><th>開標</th><th>土地</th><th>土地用途</th><th class="num">取得坪數</th><th class="num">土地底價(萬)</th><th class="num">每坪(萬)</th><th class="num">整標底價(萬)</th><th></th></tr></thead><tbody id="land-tbody"></tbody></table></div>
+      <div class="table-wrap lots"><table><thead><tr><th>開標</th><th>土地</th><th>土地用途</th><th class="num">取得坪數</th><th class="num">土地底價(萬)</th><th class="num">每坪(萬)</th><th class="num">公告現值(萬)</th><th class="num">整標底價(萬)</th><th></th></tr></thead><tbody id="land-tbody"></tbody></table></div>
       <p class="hint">「取得坪數」是土地面積乘上拍賣的權利範圍，每坪價格用它計算。土地用途是用那筆地的中心點對照地圖的分區，靠近分區邊界的可能不準，投標前請申請使用分區證明。有沒有路、能不能蓋、有沒有被占用會讓價格差很多，所以這裡不列行情。</p>
+      <p class="hint">「公告現值」是市府 116 年（2027）公告的課稅用價格，乘上拍賣的面積和權利範圍，不是市價。底價低於公告現值不一定便宜：道路、廣場等公共設施用地，和持分、被占用的土地，本來就常常這樣。地號和面積都對得上的才列。</p>
     </div></section>
 
     <section id="panel-sold" class="panel"><div class="card">
@@ -902,7 +903,7 @@
 
   <div class="save-toast" id="toast">已儲存</div>
 
-<script src="/fc/fc.js?v=b04e91bdc76"></script>
+<script src="/fc/fc.js?v=b122538b776"></script>
 <script src="/fc/checks.js?v=b77404e50ce"></script>
 </body>
 </html>
