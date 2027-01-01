@@ -511,6 +511,7 @@
     <nav class="tabs">
       <a class="tab-btn" href="/">3D 地圖</a>
       <button class="tab-btn active" data-tab="tracker">案件總表</button>
+      <button class="tab-btn" data-tab="changes">每日更新</button>
       <button class="tab-btn" data-tab="lands">土地</button>
       <button class="tab-btn" data-tab="sold">拍定紀錄</button>
       <button class="tab-btn" data-tab="calculator">出價試算</button>
@@ -580,6 +581,12 @@
       <p class="hint" id="sold-rate"></p>
       <div class="table-wrap lots"><table><thead><tr><th>拍定</th><th>標的</th><th class="num">建坪</th><th class="num">底價(萬)</th><th class="num">拍定價(萬)</th><th class="num">比底價高</th><th class="num">約為行情</th></tr></thead><tbody id="sold-tbody"></tbody></table></div>
       <p class="hint">建坪是公告的建物合計，可能含增建，不含公設。紀錄會隨每次更新累積。「約為行情」是拍定價除以拍定當時估的行情中間值，不含車位；不點交、增建、凶宅等都會讓它變低。</p>
+    </div></section>
+
+    <section id="panel-changes" class="panel"><div class="card">
+      <div class="section-title" style="margin-top:0;">近期每日更新紀錄（依日期排列，保留近 14 天）</div>
+      <p class="hint">每次名單更新時自動比對前一版，列出當天的新上架、降價、轉為應買、改期、停拍、新拍定與土地異動。</p>
+      <div id="changes-list"></div>
     </div></section>
 
     <!-- TAB 2: 單案成本與天花板試算 -->
@@ -895,7 +902,7 @@
 
   <div class="save-toast" id="toast">已儲存</div>
 
-<script src="/fc/fc.js?v=b2e3a3aec9e"></script>
+<script src="/fc/fc.js?v=b04e91bdc76"></script>
 <script src="/fc/checks.js?v=b7581ec9724"></script>
 </body>
 </html>
