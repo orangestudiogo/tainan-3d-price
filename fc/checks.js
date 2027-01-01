@@ -21,4 +21,4 @@ ${a.notes.bank||"（無）"}
 `,`### 5. 投標最終決策與備忘
 ${a.notes.decision||"（無）"}
 `],i=(d.caseNo||"dd-report").replace(/[\\/:*?"<>|]/g,"_");downloadFile(s.join(`
-`),`查核_${i}.md`,"text/markdown;charset=utf-8;")}),populateDDSelector()}load().then(()=>{initDDModule();const t=()=>{const e=decodeURIComponent(location.hash.slice(1));e&&openDetail(e)};addEventListener("hashchange",t),t()}).catch(t=>showToast("載入失敗："+t.message,!0));
+`),`查核_${i}.md`,"text/markdown;charset=utf-8;")}),populateDDSelector()}load().then(()=>{initDDModule();const t=()=>{const e=decodeURIComponent(location.hash.slice(1));e==="changes"?switchTab("changes"):e&&openDetail(e)};addEventListener("hashchange",t),t()}).catch(t=>showToast("載入失敗："+t.message,!0));
