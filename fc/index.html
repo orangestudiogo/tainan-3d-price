@@ -577,8 +577,9 @@
         <label class="tick"><input type="checkbox" id="sold-safe"> 只看點交、權利全部</label>
       </div></div>
       <p class="hint" id="sold-count" aria-live="polite"></p>
-      <div class="table-wrap lots"><table><thead><tr><th>拍定</th><th>標的</th><th class="num">建坪</th><th class="num">底價(萬)</th><th class="num">拍定價(萬)</th><th class="num">比底價高</th></tr></thead><tbody id="sold-tbody"></tbody></table></div>
-      <p class="hint">建坪是公告的建物合計，可能含增建，不含公設。紀錄會隨每次更新累積。</p>
+      <p class="hint" id="sold-rate"></p>
+      <div class="table-wrap lots"><table><thead><tr><th>拍定</th><th>標的</th><th class="num">建坪</th><th class="num">底價(萬)</th><th class="num">拍定價(萬)</th><th class="num">比底價高</th><th class="num">約為行情</th></tr></thead><tbody id="sold-tbody"></tbody></table></div>
+      <p class="hint">建坪是公告的建物合計，可能含增建，不含公設。紀錄會隨每次更新累積。「約為行情」是拍定價除以拍定當時估的行情中間值，不含車位；不點交、增建、凶宅等都會讓它變低。</p>
     </div></section>
 
     <!-- TAB 2: 單案成本與天花板試算 -->
@@ -894,7 +895,7 @@
 
   <div class="save-toast" id="toast">已儲存</div>
 
-<script src="/fc/fc.js?v=ba38e79ab42"></script>
+<script src="/fc/fc.js?v=b024b7cc6a5"></script>
 <script src="/fc/checks.js?v=b7581ec9724"></script>
 </body>
 </html>
