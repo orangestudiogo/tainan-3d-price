@@ -16,3 +16,6 @@
   Cache-Control: public, max-age=2592000
 /lots/*
   Cache-Control: public, max-age=2592000
+# Not for search engines
+/fc/*
+  X-Robots-Tag: noindex, nofollow

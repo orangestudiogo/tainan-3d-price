@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex"><title>台南法拍</title>
+  <script>try{if(localStorage.fcOpen!=='1')location.replace('/')}catch{location.replace('/')}</script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --navy: #1b365d;
+      --navy-light: #2b4f82;
+      --accent: #0d6efd;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d8dee9;
+      --input-bg: #fffdf0;
+      --green-bg: #e6f4ea;
+      --green-text: #137333;
+      --red-bg: #fce8e6;
+      --red-text: #c5221f;
+      --amber-bg: #fef7e0;
+      --amber-text: #b06000;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+    header .subtitle {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.2); }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+    }
+
+    main {
+      max-width: 1480px;
+      margin: 20px auto;
+      padding: 0 18px 40px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(13, 110, 253, 0.25);
+      border-color: var(--accent);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-success {
+      background: var(--green-text);
+      color: #fff;
+      border-color: var(--green-text);
+    }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-danger {
+      color: var(--red-text);
+      border-color: #f5c2c0;
+      background: #fff;
+    }
+    .btn-danger:hover { background: var(--red-bg); }
+    .btn-sm { padding: 4px 8px; font-size: 0.8rem; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .label { font-size: 0.82rem; color: var(--muted); }
+    .kpi .value { font-size: 1.45rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 1280px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f9fbff; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.center, th.center { text-align: center; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green-text); }
+    .badge-red { background: var(--red-bg); color: var(--red-text); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-gray { background: #eef2f6; color: #475569; }
+
+    /* Calculator layout */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #edf2fa;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin: 14px 0 10px;
+    }
+    .section-title:first-child { margin-top: 0; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--input-bg);
+    }
+    .field .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 4px;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .val { font-weight: 700; color: var(--navy); }
+    .summary-highlight {
+      background: var(--green-bg);
+      border: 1px solid #b7dfc2;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .summary-highlight.warn {
+      background: var(--red-bg);
+      border-color: #f5c2c0;
+    }
+    .summary-highlight .big {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--green-text);
+    }
+    .summary-highlight.warn .big { color: var(--red-text); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.15rem; color: var(--navy); }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Links grid */
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .link-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .link-card h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+    .link-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .link-card a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .link-card a:hover { text-decoration: underline; }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .rules-list li { margin-bottom: 8px; }
+
+    /* DD Checklist styles */
+    .dd-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-wrap {
+      width: 100%;
+      background: #e5e7eb;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green-text));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .dd-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .dd-layout { grid-template-columns: 1fr; }
+    }
+    .dd-group {
+      margin-bottom: 14px;
+    }
+    .dd-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #eef2f6;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+    .dd-item:hover { background: #f8fafc; }
+    .dd-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--navy);
+    }
+    .dd-item.checked .dd-item-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .flag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .flag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.83rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .flag-chip.active {
+      background: var(--red-bg);
+      border-color: #f5c2c0;
+      color: var(--red-text);
+      font-weight: 700;
+    }
+    .dd-notes-field {
+      margin-bottom: 12px;
+    }
+    .dd-notes-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .dd-notes-field textarea {
+      width: 100%;
+      background: var(--input-bg);
+      resize: vertical;
+    }
+    @media print {
+      header, .toolbar, .actions, .tabs, #btn-export-dd, #btn-print-dd, #dd-case-select { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+    .save-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+    }
+    .save-toast.show { opacity: 1; }
+  
+    .form-grid textarea { width: 100%; }
+    small, .hint { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; }
+    a.tab-btn { text-decoration: none; } a.btn { text-decoration: none; display: inline-block; }
+    .tick { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 600; padding: 6px 4px; cursor: pointer; } .tick input { width: 18px; height: 18px; }
+    .link { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--accent); text-align: left; cursor: pointer; }
+    .up { color: var(--green-text); } .down { color: var(--red-text); } .acts { min-width: 148px; } .acts .btn { margin: 2px 4px 2px 0; } #more { display: none; }
+    .lots table { min-width: 0; } @media (min-width: 761px) { #lots table { min-width: 1060px; } } .lots td.wide { min-width: 230px; } .slim table { min-width: 0; } #detail h3 { margin: 18px 0 6px; font-size: 1rem; color: var(--navy); } .slim th { white-space: normal; }
+    @media (max-width: 760px) {
+      header { padding: 12px; } main { padding: 0 8px 30px; margin-top: 10px; } .card { padding: 12px; } input, select, textarea { font-size: 16px; } .filters, .filters > * { width: 100%; } .filters #filter-district, .filters #sort, .filters #filter-type, .filters #filter-max, .filters #filter-stage, .filters #filter-round, .filters #land-district, .filters #land-sort, .filters #land-kind { width: calc(50% - 4px) !important; }
+      .kpi-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px; } .kpi { padding: 7px 9px; grid-column: span 2; } .kpi:nth-child(n+4) { grid-column: span 3; } .kpi .label { font-size: .74rem; line-height: 1.3; } .kpi .value { font-size: 1.05rem; margin: 2px 0 0; } #more { display: block; } .toolbar:not(.all) .extra { display: none !important; } .tab-btn { padding: 7px 11px; font-size: .88rem; }
+      .lots { border: 0; } .lots table, .lots tbody { display: block; min-width: 0; } .lots thead { display: none; }
+      .lots tr { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; padding: 6px; } .lots td { display: block; border: 0; padding: 5px 7px; text-align: left; white-space: normal; }
+      .lots td[data-h]::before { content: attr(data-h); display: block; font-size: .76rem; color: var(--muted); } .lots td.wide, .lots td.acts { grid-column: 1 / -1; } .lots td.wide { order: -1; } .btn-sm { padding: 8px 11px; } .modal-backdrop { padding: 0; } .modal { max-height: 100dvh; border-radius: 0; padding: 14px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>台南法拍</h1>
+      <div class="subtitle" id="header-subtitle">載入中…</div>
+    </div>
+    <nav class="tabs">
+      <a class="tab-btn" href="/">3D 地圖</a>
+      <button class="tab-btn active" data-tab="tracker">案件總表</button>
+      <button class="tab-btn" data-tab="lands">土地</button>
+      <button class="tab-btn" data-tab="sold">拍定紀錄</button>
+      <button class="tab-btn" data-tab="calculator">出價試算</button>
+      <button class="tab-btn" data-tab="dd">投標前查核</button>
+      <button class="tab-btn" data-tab="resources">官方查詢</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: 案件追蹤總表 -->
+    <section id="panel-tracker" class="panel active">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="filters">
+            <input type="search" id="filter-search" placeholder="地址、社區、案號、備註" aria-label="搜尋">
+            <select id="filter-district" aria-label="行政區"><option value="">全部行政區</option></select>
+            <select id="sort" aria-label="排序"><option value="best">建議先看</option><option value="date">開標日近的先</option><option value="ratio">底價÷行情低的先</option><option value="base">底價低的先</option></select>
+            <button class="btn" id="more" aria-expanded="false">更多條件與筆記備份</button>
+            <select id="filter-type" class="extra" aria-label="類型"><option value="">全部類型</option><option>透天</option><option>大樓／公寓</option><option>地下室／車位</option></select>
+            <select id="filter-round" class="extra" aria-label="拍次"><option value="">全部拍次</option><option>一拍</option><option>二拍</option><option>三拍</option><option>特拍</option><option>應買</option></select>
+            <input type="number" class="extra" id="filter-max" placeholder="底價上限(萬)" aria-label="底價上限（萬）" style="width:130px">
+            <select id="filter-stage" class="extra" aria-label="進度"><option value="">全部進度</option><option>初篩</option><option>筆錄拆解</option><option>實地場勘</option><option>銀行預審</option><option>準備投標</option><option>已投標</option><option>流標追蹤</option><option>淘汰</option></select>
+            <label class="tick"><input type="checkbox" id="filter-safe-only" checked> 只看點交、權利全部、含土地</label>
+            <label class="tick extra"><input type="checkbox" id="filter-old"> 含已過期和已消失</label>
+          </div>
+          <div class="actions extra">
+            <button class="btn" id="btn-add-case">自己新增</button>
+            <button class="btn" id="btn-export-csv">匯出 CSV</button>
+            <button class="btn" id="btn-save-notes">備份筆記</button>
+            <label class="btn">還原筆記<input type="file" id="input-import-json" accept=".json" hidden></label>
+          </div>
+        </div>
+        <p class="hint" id="count" aria-live="polite"></p>
+        <div class="table-wrap lots" id="lots">
+          <table>
+            <thead><tr><th>開標</th><th>標的</th><th class="num">主建物坪</th><th class="num">底價(萬)</th><th class="num">行情(萬)</th><th class="num">底價÷行情</th><th class="num">保守出價上限</th><th class="num">這戶上次成交</th><th>進度</th><th></th></tr></thead>
+            <tbody id="case-tbody"></tbody>
+          </table>
+        </div>
+        <p class="hint">坪數是法院公告的主建物，不含公設。行情由實價登錄估算，不含車位。「保守出價上限」用行情區間的低端，扣掉「出價試算」裡設定的費用、稅和想賺的金額；粗估的案件不計算。保證金以公告為準。進度、備註和試算只存在這台裝置的瀏覽器裡，清除瀏覽資料就會消失；換裝置請用「備份筆記」和「還原筆記」。</p>
+      </div>
+    </section>
+
+    <section id="panel-lands" class="panel"><div class="card">
+      <div class="toolbar"><div class="filters">
+        <input type="search" id="land-search" placeholder="地段、地號、案號" aria-label="搜尋土地">
+        <select id="land-district" aria-label="行政區"><option value="">全部行政區</option></select>
+        <select id="land-sort" aria-label="排序"><option value="date">開標日近的先</option><option value="unit">每坪低的先</option><option value="total">底價低的先</option><option value="own">面積大的先</option></select>
+        <select id="land-kind" aria-label="土地用途"><option value="">全部用途</option></select>
+        <label class="tick"><input type="checkbox" id="land-safe" checked> 只看點交、權利全部</label>
+        <label class="tick"><input type="checkbox" id="land-alone" checked> 不含和房屋同案的土地</label>
+      </div></div>
+      <p class="hint" id="land-count" aria-live="polite"></p>
+      <div class="table-wrap lots"><table><thead><tr><th>開標</th><th>土地</th><th>土地用途</th><th class="num">取得坪數</th><th class="num">土地底價(萬)</th><th class="num">每坪(萬)</th><th class="num">整標底價(萬)</th><th></th></tr></thead><tbody id="land-tbody"></tbody></table></div>
+      <p class="hint">「取得坪數」是土地面積乘上拍賣的權利範圍，每坪價格用它計算。土地用途是用那筆地的中心點對照地圖的分區，靠近分區邊界的可能不準，投標前請申請使用分區證明。有沒有路、能不能蓋、有沒有被占用會讓價格差很多，所以這裡不列行情。</p>
+    </div></section>
+
+    <section id="panel-sold" class="panel"><div class="card">
+      <div class="toolbar"><div class="filters">
+        <input type="search" id="sold-search" placeholder="地址、案號" aria-label="搜尋拍定紀錄">
+        <select id="sold-district" aria-label="行政區"><option value="">全部行政區</option></select>
+        <label class="tick"><input type="checkbox" id="sold-safe"> 只看點交、權利全部</label>
+      </div></div>
+      <p class="hint" id="sold-count" aria-live="polite"></p>
+      <div class="table-wrap lots"><table><thead><tr><th>拍定</th><th>標的</th><th class="num">建坪</th><th class="num">底價(萬)</th><th class="num">拍定價(萬)</th><th class="num">比底價高</th></tr></thead><tbody id="sold-tbody"></tbody></table></div>
+      <p class="hint">建坪是公告的建物合計，可能含增建，不含公設。紀錄會隨每次更新累積。</p>
+    </div></section>
+
+    <!-- TAB 2: 單案成本與天花板試算 -->
+    <section id="panel-calculator" class="panel">
+      <div class="card" style="padding: 12px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <strong>目前試算標的：</strong>
+          <span id="calc-linked-label" style="color: var(--navy); font-weight:700;">還沒選案件</span><div class="hint" id="calc-note">在總表按「試算」會帶入案件。費用都是假設值，請改成你的情況。</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-success" id="btn-sync-to-tracker" style="display:none;">存到這個案件</button>
+          <button class="btn" id="btn-save-general">把費用設成所有案件的預設</button>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left: Inputs -->
+        <div class="card">
+          <div class="section-title">A. 標的與出價假設（黃底為可調整輸入）</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>主建物坪數（坪）</label>
+              <input type="number" step="0.1" id="c-area" />
+            </div>
+            <div class="field">
+              <label>預估合理市價 / 轉售價（萬）</label>
+              <input type="number" step="1" id="c-market" />
+              <div class="hint">建議依周邊實登保守抓價</div>
+            </div>
+            <div class="field">
+              <label>法院拍賣底價（萬）</label>
+              <input type="number" step="1" id="c-base" />
+            </div>
+            <div class="field">
+              <label>預計投標出價（萬）</label>
+              <input type="number" step="1" id="c-bid" />
+            </div>
+            <div class="field">
+              <label>銀行預審鑑價（萬）</label>
+              <input type="number" step="1" id="c-bank-val" />
+              <div class="hint">核貸金額以「出價與鑑價取孰低」計算</div>
+            </div>
+            <div class="field">
+              <label>銀行核貸成數（%）</label>
+              <input type="number" step="1" id="c-ltv" value="70" />
+              <div class="hint">第1戶約70~80%；第2戶限貸約50~60%</div>
+            </div>
+            <div class="field">
+              <label>預計持有年數（年）</label>
+              <input type="number" step="0.5" id="c-hold-years" value="1.5" />
+              <div class="hint">房地合一稅：≤2年 45%、≤5年 35%、≤10年 20%</div>
+            </div>
+            <div class="field">
+              <label>設定「目標稅後淨利」（萬）</label>
+              <input type="number" step="5" id="c-target-profit" value="80" />
+              <div class="hint">用來反推最高可出價天花板</div>
+            </div>
+          </div>
+
+          <div class="section-title">B. 隱性取得、整理與轉售成本</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>法拍代墊款年利率（%）</label>
+              <input type="number" step="0.1" id="c-bridge-rate" value="6.5" />
+              <div class="hint">市場常見 5.5% ~ 8.0%</div>
+            </div>
+            <div class="field">
+              <label>代墊期間（個月）</label>
+              <input type="number" step="0.5" id="c-bridge-months" value="3.5" />
+              <div class="hint">限貸期間轉一般房貸常需 3 ~ 4 個月</div>
+            </div>
+            <div class="field">
+              <label>契稅、代書與過戶規費（萬）</label>
+              <input type="number" step="0.5" id="c-deed-tax" value="8" />
+            </div>
+            <div class="field">
+              <label>積欠大樓管理費 / 水電費（萬）</label>
+              <input type="number" step="0.5" id="c-hoa-debt" value="3" />
+            </div>
+            <div class="field">
+              <label>屋況修繕與裝潢整理費（萬）</label>
+              <input type="number" step="1" id="c-reno" value="45" />
+            </div>
+            <div class="field">
+              <label>點交 / 搬遷補貼 / 執行費（萬）</label>
+              <input type="number" step="0.5" id="c-evict" value="5" />
+            </div>
+            <div class="field">
+              <label>未來轉售仲介費率（%）</label>
+              <input type="number" step="0.5" id="c-agent-rate" value="4" />
+              <div class="hint">自售可填 0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Results -->
+        <div class="card">
+          <div class="section-title">C. 紀律防線：最高可出價天花板</div>
+          <div class="summary-highlight" id="box-ceiling">
+            <div style="font-size:0.86rem; color:#334155;">達成目標稅後淨利之<strong>最高可出價天花板</strong></div>
+            <div class="big" id="out-ceiling">--</div>
+            <div id="out-margin-text" style="font-size:0.88rem; font-weight:600; margin-top:4px;">--</div>
+          </div>
+
+          <div class="section-title">D. 資金水位檢核（現金準備）</div>
+          <div class="summary-row"><span>投標保證金（底價 20%）</span><span class="val" id="out-deposit">--</span></div>
+          <div class="summary-row"><span>得標 7 日內須繳尾款</span><span class="val" id="out-balance">--</span></div>
+          <div class="summary-row"><span>預估銀行可貸金額</span><span class="val" id="out-loan">--</span></div>
+          <div class="summary-row"><span>貸款差額自備款</span><span class="val" id="out-downpay">--</span></div>
+          <div class="summary-row"><span><strong>建議準備總現金水位</strong>（頭期＋前期現金支出）</span><span class="val" style="color:var(--red-text);" id="out-cash-needed">--</span></div>
+
+          <div class="section-title">E. 成本與稅後損益試算</div>
+          <div class="summary-row"><span>預計出價單價</span><span class="val" id="out-unit-price">--</span></div>
+          <div class="summary-row"><span>預估法拍代墊利息</span><span class="val" id="out-bridge-int">--</span></div>
+          <div class="summary-row"><span>預估轉售仲介費</span><span class="val" id="out-agent-fee">--</span></div>
+          <div class="summary-row"><span>合計隱性成本（未含房地合一稅）</span><span class="val" id="out-total-cost">--</span></div>
+          <div class="summary-row"><span>預估稅前毛利</span><span class="val" id="out-gross-profit">--</span></div>
+          <div class="summary-row"><span>適用房地合一稅 2.0 稅率</span><span class="val" id="out-tax-rate">--</span></div>
+          <div class="summary-row"><span>預估房地合一稅</span><span class="val" id="out-income-tax">--</span></div>
+          <div class="summary-row" style="font-size:1.02rem; padding-top:10px;">
+            <span><strong>預估稅後淨利</strong></span>
+            <span class="val" style="font-size:1.15rem; color:var(--green-text);" id="out-net-profit">--</span>
+          </div>
+          <div class="summary-row">
+            <span><strong>自有資金報酬率 (Cash-on-Cash ROI)</strong></span>
+            <span class="val" style="color:var(--green-text);" id="out-roi">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 單案盡職調查 (DD) -->
+    <section id="panel-dd" class="panel">
+      <div class="card">
+        <div class="dd-header-bar">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <strong>選擇調查案件：</strong>
+            <select id="dd-case-select" style="min-width: 280px; font-weight:600;"></select>
+            <span id="dd-progress-badge" class="badge badge-gray">完成度 0% (0/24)</span>
+            <span id="dd-flag-badge" class="badge badge-green">尚未標記風險</span>
+          </div>
+          <div class="actions">
+            <button class="btn" id="btn-dd-to-calc">帶入成本試算</button>
+            <button class="btn" id="btn-export-dd">匯出查核報告</button>
+            <button class="btn btn-primary" id="btn-print-dd">列印 / 存 PDF</button>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="dd-progress-bar"></div></div>
+      </div>
+
+      <div id="dd-empty-state" class="card" style="display:none; text-align:center; padding:36px; color:var(--muted);">
+        尚未建立任何案件，請先在「1. 案件追蹤總表」新增案件後再進行盡職調查。
+      </div>
+
+      <div class="dd-layout" id="dd-main-layout">
+        <!-- Left: 5-stage Checklist -->
+        <div class="card" id="dd-checklist-container"></div>
+
+        <!-- Right: Risk Flags + Structured Field Notes -->
+        <div class="card">
+          <div class="section-title" style="margin-top:0;">風險紅旗標記（點擊切換）</div>
+          <div class="flag-grid" id="dd-flags-container"></div>
+
+          <div class="section-title">調查筆記與關鍵紀錄（自動儲存）</div>
+          <div class="dd-notes-field">
+            <label>1. 法院筆錄重點（租約 / 占用 / 增建 / 車位）</label>
+            <textarea id="dd-note-record" rows="3" placeholder="例如：筆錄載明空屋點交，附 B1 平面車位 25 號，陽台外推屬未保存增建..."></textarea>
+          </div>
+          <div class="dd-notes-field">
+            <label>2. 現場場勘與鄰里 / 管委會訪談</label>
+            <textarea id="dd-note-site" rows="3" placeholder="例如：電表未轉動、信箱有3個月催繳單；管理員表示欠繳管理費約3.2萬、無漏水通報..."></textarea>
+          </div>
+          <div class="dd-notes-field">
+            <label>3. 實價登錄比對摘要（建議列 3 筆近 1 年成交）</label>
+            <textarea id="dd-note-comps" rows="3" placeholder="例如：同社區 6F 115/08 成交 31.2萬/坪；隔壁巷 10F 115/10 成交 30.5萬/坪..."></textarea>
+          </div>
+          <div class="dd-notes-field">
+            <label>4. 銀行代墊與房貸預審紀錄</label>
+            <textarea id="dd-note-bank" rows="3" placeholder="例如：聯邦銀行王專員初估鑑價 1,080 萬、可貸 7 成、代墊利率 6.2%、預估 3 個月轉一般房貸..."></textarea>
+          </div>
+          <div class="dd-notes-field" style="margin-bottom:0;">
+            <label>5. 投標最終決策與備忘</label>
+            <textarea id="dd-note-decision" rows="2" placeholder="例如：投標上限 960 萬，開標前一天 17:00 再確認未停拍..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 官方查詢與避雷清單 -->
+    <section id="panel-resources" class="panel">
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">台南法拍必備官方查詢網站</div>
+        <div class="link-grid">
+          <div class="link-card">
+            <h3>司法院法拍屋查詢系統</h3>
+            <p>最準確官方來源。法院選「臺灣臺南地方法院」或地區選「臺南市」，查完整公告、筆錄與停拍異動。</p>
+            <a href="https://aomp109.judicial.gov.tw/judbp/wkw/WHD1A02.htm" target="_blank" rel="noopener">前往查詢 ↗</a>
+          </div>
+          <div class="link-card">
+            <h3>內政部不動產實價查詢</h3>
+            <p>查詢同社區或半徑 300 公尺內近 1 年真實成交價，作為推算合理市價與天花板的基準。</p>
+            <a href="https://lvr.land.moi.gov.tw/" target="_blank" rel="noopener">前往查詢 ↗</a>
+          </div>
+          <div class="link-card">
+            <h3>國土測繪圖資服務雲</h3>
+            <p>比對地籍圖與航照圖，檢查是否臨路、袋地、路沖、畸零地或建物越界問題。</p>
+            <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">前往查詢 ↗</a>
+          </div>
+          <div class="link-card">
+            <h3>臺南市都市計畫整合查詢系統</h3>
+            <p>確認土地使用分區（住/商/工/農/保護區）、道路用地與建蔽率容積率。</p>
+            <a href="https://ud.tainan.gov.tw/" target="_blank" rel="noopener">前往查詢 ↗</a>
+          </div>
+          <div class="link-card">
+            <h3>全國地政電子謄本系統</h3>
+            <p>線上申請第二類建物與土地謄本，確認實際面積、公設比、所有權人與抵押權設定。</p>
+            <a href="https://ep.land.nat.gov.tw/" target="_blank" rel="noopener">前往查詢 ↗</a>
+          </div>
+          <div class="link-card">
+            <h3>法務部行政執行署臺南分署</h3>
+            <p>欠稅不動產拍賣公告（俗稱「行政執行拍賣」），部分物件條件佳且競標人較少。</p>
+            <a href="https://www.tny.moj.gov.tw/" target="_blank" rel="noopener">前往查詢 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">新手投標避雷四原則</div>
+        <ol class="rules-list">
+          <li><strong>只碰「點交」案件</strong>：「不點交」多涉及查封前租約、第三人佔用或複雜共有關係，法院不管交屋，極易卡死資金。</li>
+          <li><strong>避開「持分」案件</strong>：台南老透天與土地常有持分拍賣，可能面臨其他共有人行使「優先承買權」，且銀行多半拒貸。</li>
+          <li><strong>投標前必做「銀行代墊款預審」</strong>：得標後 7 天內必須繳清全額尾款，沒先確認銀行願貸成數與鑑價，逾期會遭沒收保證金並追索差價。</li>
+          <li><strong>開標前一天傍晚再次確認公告</strong>：法拍案件隨時可能因債務人清償或協商而「停拍」或「撤回」。</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: 新增 / 編輯案件 -->
+  <div class="modal-backdrop" id="case-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">新增法拍案件</h2>
+        <button class="btn btn-sm" data-close>✕</button>
+      </div>
+      <form id="case-form">
+        
+        <div class="form-grid">
+          <div class="field">
+            <label>案號 *</label>
+            <input type="text" id="f-caseNo" required placeholder="例如：115司執12345" />
+          </div>
+          <div class="field">
+            <label>開標日</label>
+            <input type="date" id="f-auctionDate" />
+          </div>
+          <div class="field">
+            <label>拍次</label>
+            <select id="f-round">
+              <option>一拍</option><option>二拍</option><option>三拍</option><option>應買</option><option>特拍</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>行政區</label>
+            <input type="text" id="f-district" required placeholder="永康區" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>地址 / 社區 *</label>
+            <input type="text" id="f-address" required placeholder="例如：東橋三路OO號8樓" />
+          </div>
+          <div class="field">
+            <label>物件類型</label>
+            <select id="f-type"><option>透天</option><option>大樓／公寓</option><option>土地</option></select>
+          </div>
+          <div class="field">
+            <label>點交狀態</label>
+            <select id="f-handover">
+              <option>點交</option><option>不點交</option><option>部分點交</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>持分狀態</label>
+            <select id="f-ownership">
+              <option>全部</option><option>持分</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>主建物（坪）</label>
+            <input type="number" step="0.1" id="f-area" placeholder="38.5" />
+          </div>
+          <div class="field">
+            <label>拍賣底價（萬）</label>
+            <input type="number" step="1" id="f-basePrice" placeholder="920" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>司法院公告連結</label>
+            <input type="url" id="f-url" placeholder="https://aomp109.judicial.gov.tw/..." />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>備註 / 筆錄風險摘要</label>
+            <textarea id="f-notes" rows="2" placeholder="記錄租約、欠管費、增建、車位或場勘重點..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close>取消</button>
+          <button type="submit" class="btn btn-primary">儲存案件</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detail"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><div class="modal-header"><h2 id="detail-title"></h2><button class="btn btn-sm" data-close aria-label="關閉">✕</button></div><div id="detail-body"></div></div></div>
+
+  <div class="save-toast" id="toast">已儲存</div>
+
+<script src="/fc/fc.js?v=ba38e79ab42"></script>
+<script src="/fc/checks.js?v=b7581ec9724"></script>
+</body>
+</html>
